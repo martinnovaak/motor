@@ -178,7 +178,7 @@ void uci_setoption(const std::vector<std::string>& tokens) {
     }
 
     if (name == "Hash" || name == "hash") {
-        search_pool.resize_hash(static_cast<std::uint64_t>(std::clamp(number, 1, 1024)) * 1024 * 1024);
+        search_pool.resize_hash(static_cast<std::uint64_t>(std::clamp(number, 1, 65536)) * 1024 * 1024);
     } else if (name == "Threads" || name == "threads") {
         search_pool.resize(std::clamp(number, 1, 256));
     } else {
@@ -195,7 +195,7 @@ void uci_setoption(const std::vector<std::string>& tokens) {
 void uci_id() {
     std::cout << "id name Motor 0.9.0 " << std::endl;
     std::cout << "id author Martin Novak " << std::endl;
-    std::cout << "option name Hash type spin default " << 32 << " min 1 max 1024" << std::endl;
+    std::cout << "option name Hash type spin default " << 32 << " min 1 max 65536" << std::endl;
     std::cout << "option name Threads type spin default 1 min 1 max 256" << std::endl;
 
     for (const TuningOption* option : tuning_options) {
