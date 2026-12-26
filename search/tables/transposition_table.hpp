@@ -1,6 +1,7 @@
 #ifndef MOTOR_TRANSPOSITION_TABLE_HPP
 #define MOTOR_TRANSPOSITION_TABLE_HPP
 
+#include <algorithm>
 #include <array>
 #include <cstdint>
 #include <vector>
@@ -42,7 +43,7 @@ public:
     }
 
     void clear() {
-        tt_table = std::vector<TT_CLUSTER>(cluster_count);
+        std::fill(tt_table.begin(), tt_table.end(), TT_CLUSTER{});
         age = 1; // reset TT age
     }
 
