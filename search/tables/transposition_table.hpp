@@ -106,7 +106,7 @@ public:
         return TT_entry{};
     }
 
-    int get_index(const std::uint64_t zobrist_hash) {
+    std::uint64_t get_index(const std::uint64_t zobrist_hash) {
         return static_cast<std::uint64_t>((static_cast<__int128>(zobrist_hash) * static_cast<__int128>(cluster_count)) >> 64);
     }
 
